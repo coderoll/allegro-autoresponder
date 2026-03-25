@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $allegroClientId: '%env(ALLEGRO_CLIENT_ID)%'
+            string $allegroClientSecret: '%env(ALLEGRO_CLIENT_SECRET)%'
+            string $allegroApiUrl: '%env(ALLEGRO_API_URL)%'
+            string $allegroAuthUrl: '%env(ALLEGRO_AUTH_URL)%'
+            string $openaiApiKey: '%env(OPENAI_API_KEY)%'
+            string $openaiModel: '%env(OPENAI_MODEL)%'
+            string $tokenStoragePath: '%kernel.project_dir%/var/tokens.json'
+
+    App\:
+        resource: '../src/'
